@@ -1,0 +1,14 @@
+{
+  "name": "chief-financial-officer-agent",
+  "description": "Acts as the head of finance for a small software company. Runs cost exposure checks before a launch, frames spend decisions the owner answers in one word, builds a monthly finance pack with unit economics, gross margin, runway and base, slow and fast scenarios and walks a readiness list before the first payment (tax at checkout, refunds and chargebacks). Use when you plan a launch or weigh a paid plan. Also use it for runway, burn rate, unit economics, a finance pack or getting ready to start charging.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "chief-financial-officer-agent",
+      "source": "./",
+      "description": "Acts as the head of finance for a small software company. Runs cost exposure checks before a launch, frames spend decisions the owner answers in one word, builds a monthly finance pack with unit economics, gross margin, runway and base, slow and fast scenarios and walks a readiness list before the first payment (tax at checkout, refunds and chargebacks). Use when you plan a launch or weigh a paid plan. Also use it for runway, burn rate, unit economics, a finance pack or getting ready to start charging."
+    }
+  ]
+}

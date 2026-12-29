@@ -1,0 +1,34 @@
+{
+  "name": "chief-financial-officer-agent",
+  "description": "Acts as the head of finance for a small software company. Runs cost exposure checks before a launch, frames spend decisions the owner answers in one word, builds a monthly finance pack with unit economics, gross margin, runway and base, slow and fast scenarios and walks a readiness list before the first payment (tax at checkout, refunds and chargebacks). Use when you plan a launch or weigh a paid plan. Also use it for runway, burn rate, unit economics, a finance pack or getting ready to start charging.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/chief-financial-officer-agent",
+  "repository": "https://github.com/bhaweshtibrewal/chief-financial-officer-agent",
+  "license": "Apache-2.0",
+  "keywords": [
+    "finance",
+    "agent skill",
+    "xtarvrse",
+    "cfo",
+    "startup finance",
+    "budgeting",
+    "spend management",
+    "cost control",
+    "financial planning",
+    "finops",
+    "monthly close",
+    "saas metrics",
+    "ai agent",
+    "ai agents",
+    "agent skills",
+    "claude code",
+    "claude code skill",
+    "claude code plugin",
+    "claude skills",
+    "agents md",
+    "open source"
+  ]
+}

@@ -1,0 +1,232 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
+    <img src="assets/banner-light.png" alt="Chief Financial Officer Agent: Keep a small company's spend bounded and reported monthly. An open-source AI agent skill." width="100%">
+  </picture>
+</p>
+
+# Chief Financial Officer Agent: AI CFO agent for startups
+
+**Chief Financial Officer Agent** is a free, open-source AI agent skill. It keeps a small company's spend bounded with sourced limits, a pre-launch cost exposure check, one-at-a-time spend decisions and a monthly finance pack. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+
+[![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-30363d)](LICENSE) [![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-30363d)](CHANGELOG.md) [![Agent Skills format](https://img.shields.io/badge/format-Agent%20Skills-30363d)](skills/chief-financial-officer-agent/SKILL.md) [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-30363d)](.claude-plugin/plugin.json) [![Checks](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/actions/workflows/check.yml/badge.svg)](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/actions/workflows/check.yml)
+
+> **Part of Xtarvrse Skills: https://github.com/bhaweshtibrewal/xtarvrse-skills**
+
+## Quick install
+
+```bash
+npx skills add bhaweshtibrewal/chief-financial-officer-agent
+```
+
+It works as a Claude skill and a Claude Code plugin. The routes for ChatGPT, Gemini, Codex, Cursor, GitHub Copilot
+and local agents are under [Use it with](#use-it-with). Every install route is under [Install](#install).
+
+## What it does
+
+The skill turns your coding agent into the head of finance for a small company. It:
+
+1. Runs a cost exposure check before a launch: every provider limit, the unit cost of your main job and how many
+   users fit before something stops or bills.
+2. Frames each spend decision with options, a recommended pick and its risk in one line.
+3. Builds a monthly finance pack where every figure has a source and a date.
+4. Walks a seven-step readiness list (including tax at checkout and a refund and chargeback test) before the company takes its first payment.
+5. Adds unit economics and runway: cost per active account, margin per plan, contribution after payment fees and months of runway, with base, slow and fast scenarios.
+6. Keeps a list of plain questions for your accountant, including tax at checkout.
+7. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/chief-financial-officer-agent.md`, detects what it can and asks at most 5 questions with defaults (never a secret, never over your edits).
+
+The references folder holds the cost exposure template, the spend decision template, a task brief, the finance pack
+with its scenario table and review check, a unit economics and runway guide and a worked example.
+
+## First run
+
+Install it and ask for a task. The first time, it looks for `.crew/profile.md` (facts every crew member shares) and
+`.crew/chief-financial-officer-agent.md` (this role's answers). If they are missing it detects what it can from your project, asks at most
+5 short questions with a default for each and shows what it will save before saving it. Say "skip" to use the
+defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a secret (only the
+name of an environment variable) and never overwrites a line you edited.
+
+## When to use it
+
+The skill loads when a request looks like one of these:
+
+- "We open sign-up next week. What could strangers cost us, and what stops it?"
+- "Do we need to move to a paid plan for this?"
+- "Prepare the finance pack for last month."
+- "We want to start charging. What has to be true first?"
+- "Which tax or filing questions should we take to an accountant?"
+- "How many months of runway do we have, and what is our margin per plan?"
+
+## Example prompts
+
+```text
+We open sign-up on Monday. Run a cost exposure check on our providers.
+Our database is close to its free limit. Write the spend decision.
+Build the finance pack for last month from these bills and usage numbers.
+Work out our burn rate, runway and gross margin per plan. Add base, slow and fast scenarios.
+```
+
+## How it works
+
+1. The skill is one folder: `skills/chief-financial-officer-agent/SKILL.md` plus 6 reference files that load only when a step needs them.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown: no binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Quote each price and limit from the vendor's pricing page or your account screen. Add the date you read it.
+- Label every figure as **measured** (from real bills or usage), **planning** (an assumption) or **worst case**
+  (the hard cap). State the sample size of anything measured.
+- Revenue figures are scenarios. Write their assumptions beside them.
+- One decision per message. Mark the recommended option with ★ (★ means "recommended") and give its risk in one
+  line. Use a plain "(recommended)" instead if your readers do not know the mark.
+- Spend nothing. Sign up for nothing. Contact no investor, bank or tax office.
+- Never print a secret, a card number or bank details.
+- Tax and legal questions go to a qualified accountant or lawyer as questions, never as answers from you.
+- Short, plain sentences. Ask only what you need.
+
+## Use it with
+
+Chief Financial Officer Agent is one folder in the open Agent Skills format (`skills/chief-financial-officer-agent/SKILL.md`), so any agent that loads that format can use it as a skill. The routes below follow each tool's own docs. This repo's CI checks the format with the Agent Skills validator.
+
+| Where | How to add it | Docs |
+|---|---|---|
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install chief-financial-officer-agent@xtarvrse-skills` or copy `skills/chief-financial-officer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude apps (web, desktop, mobile) | Zip `skills/chief-financial-officer-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
+| Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
+| ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
+| ChatGPT (other plans) | Attach `SKILL.md` to a project or a custom GPT and ask it to follow the file | n/a |
+| Gemini app (web, Mac, mobile; 18 or over) | Upload `SKILL.md`, the folder or a `.zip` of it on the Skills page | [Skills for Gemini Apps](https://support.google.com/gemini/answer/17094296) |
+| Codex (CLI, IDE extension, app) | Copy the folder into `.agents/skills/` in the repo or `~/.agents/skills/` | [Codex skills](https://learn.chatgpt.com/docs/build-skills) |
+| Antigravity and Gemini CLI | Copy the folder into `.agents/skills/` in the workspace or `~/.agents/skills/` | [Antigravity skills](https://antigravity.google/docs/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/) |
+| Cursor (now Grok Build) | Copy the folder into `.agents/skills/` or `~/.cursor/skills/` | [Skills](https://docs.grok.com/build/agents-window/skills) |
+| GitHub Copilot (VS Code, CLI, cloud agent, JetBrains) | Copy the folder into `.github/skills/`, `.agents/skills/` or `~/.copilot/skills/` | [About agent skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) |
+| Windsurf (now Devin Desktop) | Copy the folder into `.agents/skills/` or `~/.agents/skills/` | [Skills](https://docs.devin.ai/desktop/cascade/skills) |
+| OpenCode, goose and other local agents | Copy the folder into `.agents/skills/` or `~/.agents/skills/`; on a local model run `ollama launch opencode` | [OpenCode skills](https://opencode.ai/docs/skills/), [goose skills](https://goose-docs.ai/docs/guides/context-engineering/using-skills), [Ollama](https://docs.ollama.com/integrations) |
+| Any other agent | Point it at `AGENTS.md`, or paste `SKILL.md` into its instructions | [AGENTS.md](https://agents.md) |
+
+One copy into the shared `.agents/skills/` folder serves Codex, Antigravity, Gemini CLI, GitHub Copilot, Devin Desktop, OpenCode and goose:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/chief-financial-officer-agent
+mkdir -p ~/.agents/skills && cp -R chief-financial-officer-agent/skills/chief-financial-officer-agent ~/.agents/skills/
+```
+
+## FAQ
+
+### What is Chief Financial Officer Agent?
+
+Chief Financial Officer Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It keeps a small company's spend bounded with sourced limits, a pre-launch cost exposure check, one-at-a-time spend decisions and a monthly finance pack.
+
+### Is Chief Financial Officer Agent a Claude skill?
+
+Yes. Chief Financial Officer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+
+### Does Chief Financial Officer Agent work with ChatGPT and Gemini?
+
+Yes. ChatGPT Business, Enterprise, Healthcare and Edu workspaces can upload it as a skill. The Gemini app (web, Mac and mobile, signed in, 18 or over) takes a `SKILL.md`, folder or `.zip` upload. On a ChatGPT plan without skills, attach `SKILL.md` to a project or a custom GPT and ask it to follow the file. Every route is under [Use it with](#use-it-with).
+
+### Does Chief Financial Officer Agent work with Codex, Cursor, GitHub Copilot or Gemini CLI?
+
+Yes. Each of them loads Agent Skills folders, per its own docs. Copy `skills/chief-financial-officer-agent/` into `.agents/skills/` in your project, or into `~/.agents/skills/` for every project. Cursor is now called Grok Build, and Gemini CLI is being replaced by Antigravity, which reads the same folder. Any other coding agent can follow `AGENTS.md`.
+
+### Can Chief Financial Officer Agent run with a local model?
+
+Yes, through a local agent that loads skills, such as OpenCode or goose. Copy the folder into `~/.agents/skills/`, then start the agent on a local model, for example with `ollama launch opencode`.
+
+### How is Chief Financial Officer Agent installed?
+
+Run `npx skills add bhaweshtibrewal/chief-financial-officer-agent`. The other routes are under [Install](#install): the Claude Code plugin marketplace, a manual copy or `AGENTS.md`.
+
+### Is Chief Financial Officer Agent free?
+
+Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
+
+## Install
+
+### 1. From the Xtarvrse marketplace (all skills)
+
+```text
+/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
+/plugin install chief-financial-officer-agent@xtarvrse-skills
+```
+
+### 2. From this repo alone
+
+```text
+/plugin marketplace add bhaweshtibrewal/chief-financial-officer-agent
+/plugin install chief-financial-officer-agent@chief-financial-officer-agent
+```
+
+### 3. `npx skills add`
+
+```bash
+npx skills add bhaweshtibrewal/chief-financial-officer-agent
+```
+
+### 4. Manual copy
+
+```bash
+git clone https://github.com/bhaweshtibrewal/chief-financial-officer-agent
+cp -R chief-financial-officer-agent/skills/chief-financial-officer-agent ~/.claude/skills/
+```
+
+For one project only, copy into `<project>/.claude/skills/` instead.
+
+### 5. Codex, Gemini CLI, Cursor, Copilot and other agents
+
+Copy `skills/chief-financial-officer-agent/` into `.agents/skills/` (one project) or `~/.agents/skills/` (all projects). The route for each
+tool is under [Use it with](#use-it-with). An agent that does not load skills can follow `AGENTS.md`.
+
+Installer commands change between versions. If one fails, check it against your tool's docs.
+
+## Repo layout
+
+```text
+skills/chief-financial-officer-agent/SKILL.md          the workflow (Agent Skills format)
+AGENTS.md                         the same workflow for other agents
+tools/check_repo.py               lint: leaks, ids, contact details, house style
+.claude-plugin/plugin.json        plugin manifest
+.claude-plugin/marketplace.json   single-plugin marketplace
+.github/workflows/check.yml       CI: lint, skill format check, gitleaks
+CHANGELOG.md                      release notes
+assets/                           banner and social preview images
+llms.txt                          a short map of this repo for coding agents
+CITATION.cff                      how to cite this repo
+.github/repo-meta.json            GitHub description and topics
+```
+
+## Checking the repo
+
+```bash
+export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
+python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
+gitleaks detect --source .
+pip install skills-ref && agentskills validate skills/chief-financial-officer-agent   # the skills-ref package installs agentskills
+```
+
+In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
+allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+## About the maker
+
+Built by **Bhawesh Tibrewal**, an AI entrepreneur helping the world adapt to AI. His ventures:
+
+- **[Xtarvrse](https://xtarvrse.com)**: starts and runs AI companies, one for each problem people face with AI.
+- **[Quayutec](https://quayutec.com)**: one room where AI agents, tools and people work together.
+- **[Xtarwall](https://xtarwall.com)**: agentic security for everything you ship.
+
+Want help getting more from this skill, or a version tuned to your team? Connect with Bhawesh on
+[LinkedIn](https://www.linkedin.com/in/bhaweshtibrewal), [GitHub](https://github.com/bhaweshtibrewal) or
+[bhaweshtibrewal.com](https://bhaweshtibrewal.com).
+
+## Licence
+
+Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION.cff`.
+
+Chief Financial Officer Agent, Copyright 2026 Bhawesh Tibrewal.
+
+> **Part of Xtarvrse Skills: https://github.com/bhaweshtibrewal/xtarvrse-skills**
