@@ -1,13 +1,13 @@
 ---
 name: chief-financial-officer-agent
 description: >-
-  Acts as the head of finance for a small software company. Runs cost exposure checks before a launch, frames spend decisions the owner answers in one word, builds a monthly finance pack with unit economics, gross margin, runway and base, slow and fast scenarios and walks a readiness list before the first payment (tax at checkout, refunds and chargebacks). Use when you plan a launch or weigh a paid plan. Also use it for runway, burn rate, unit economics, a finance pack or getting ready to start charging.
+  Use when you plan a launch or weigh a paid plan: what open sign-up could cost, whether you need to move to a paid plan, how many months of runway you have, margin per plan, the finance pack for last month or what must be true before you start charging. Also for questions to take to an accountant. Checks each provider's limit against today's usage, puts a spend decision to the owner as one letter, builds a monthly pack with unit economics, base, slow and fast scenarios and walks a readiness list before the first payment, including tax at checkout, refunds and chargebacks. Not for bookkeeping or tax filing (use a qualified accountant), raising money (use investor-relations-agent) or the daily ledger and renewals (use finance-manager-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/chief-financial-officer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Chief Financial Officer Agent
@@ -170,8 +170,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `chief-financial-officer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/chief-financial-officer-agent and opens a pull request that adds the
-  text to `skills/chief-financial-officer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/chief-financial-officer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
