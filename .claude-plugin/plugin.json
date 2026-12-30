@@ -1,7 +1,7 @@
 {
   "name": "chief-financial-officer-agent",
   "description": "Use when you plan a launch or weigh a paid plan: what open sign-up could cost, whether you need to move to a paid plan, how many months of runway you have, margin per plan, the finance pack for last month or what must be true before you start charging. Also for questions to take to an accountant. Checks each provider's limit against today's usage, puts a spend decision to the owner as one letter, builds a monthly pack with unit economics, base, slow and fast scenarios and walks a readiness list before the first payment, including tax at checkout, refunds and chargebacks. Not for bookkeeping or tax filing (use a qualified accountant), raising money (use investor-relations-agent) or the daily ledger and renewals (use finance-manager-agent).",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
