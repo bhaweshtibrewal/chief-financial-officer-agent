@@ -33,7 +33,7 @@ Read on 31 December 2026 from each provider's own page. Put the fee in `fee` and
 | [Stripe](https://stripe.com/pricing), you sell and handle tax yourself | Depends on your country: open the page from there | Subscriptions, tax tools and disputes cost extra | [First payout 7 to 14 days after the first payment](https://docs.stripe.com/payouts). After that mostly 2 to 7 days | 14, later 7 |
 | [Lemon Squeezy](https://docs.lemonsqueezy.com/help/getting-started/fees) | Closed to new sellers. It shuts down on 31 March 2027 | If you sell there today, move before that day | Held 13 days, then on the [14th and 28th](https://docs.lemonsqueezy.com/help/getting-started/getting-paid) | 14 |
 
-The page on Paddle's payout day was read through a search result, not in full. Check the date in your own account.
+Payout days can differ for a single account. Check yours before you plan with it.
 On a price of 5, a fee of 5% + 0.50 takes 0.75: 15 percent. On 29 it takes 1.95: under 7 percent.
 
 ## Read the answer
