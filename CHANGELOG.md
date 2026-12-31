@@ -2,6 +2,12 @@
 
 All notable changes to Chief financial officer are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- The page has a new title: "Chief Financial Officer: know how long your money lasts and what changes it". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.0
 
 - New: `scripts/cash_out.py` walks dated bills, tax, contracts and payouts day by day. It gives the day the money is gone next to the usual sum, what one bad event does, which single change buys the most days and how many new customers a month keep you above zero. Tests included, and CI runs them.
