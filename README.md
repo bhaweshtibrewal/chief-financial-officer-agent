@@ -23,25 +23,6 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>The day the money is gone, not "about a year"</h3>
-
-Part of a captured run of `cash_out.py` on an invented plan with 18,400 in the bank:
-
-```text
-$ python3 cash_out.py plan.csv
-THE MONEY IS GONE ON Tuesday 2027-09-28, in 271 days.
-  The usual sum (cash divided by a normal month of today, 962) says 19.1 months. The calendar says 8.9.
-
-IF ONE THING GOES WRONG:
-  client Company B stops in 30 days   2027-07-28, 209 days
-
-WHAT ONE CHANGE BUYS, most days first. You know which of these you can do:
-  stop freelance designer             +304 days
-  Pro plan: price 20% higher          +61 days
-```
-
-The tax bill, the yearly insurance and the contract that ends in April are in the calendar. In the usual sum they are not.
-
 <h3>Every limit checked before launch</h3>
 
 <img align="right" src="assets/row-1.svg" alt="Every limit checked before launch: quoted from the worked example" width="470">
