@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Chief Financial Officer Agent: Keep a small company's spend bounded and reported monthly. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Chief Financial Officer Agent: Know the day your money runs out and which one change moves it most. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Chief Financial Officer Agent: AI CFO agent for startups
 
-<h3>Know what strangers could cost you before you open sign-up.</h3>
+<h3>Know the day your money runs out and which one change moves it most.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a sign-up script could use up the email quota in about 10 days, then the one-letter decision sent to the owner." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of cash_out.py on an invented plan: the money is gone in 271 days, not in the 19.1 months of the usual sum. Then what one bad event does and what one change buys." width="100%"></picture></p>
 
 </div>
 
@@ -23,9 +23,17 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
+<h3>How many customers keep you above zero</h3>
+
+<img align="right" src="assets/row-1.svg" alt="How many customers keep you above zero: a captured run" width="470">
+
+It says what you keep of each payment and how many new customers a month you need.
+
+<br clear="all">
+
 <h3>Every limit checked before launch</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Every limit checked before launch: quoted from the worked example" width="470">
+<img align="right" src="assets/row-2.svg" alt="Every limit checked before launch: quoted from the worked example" width="470">
 
 Each provider's limit is set beside today's usage, so you see which one runs out first.
 
@@ -33,7 +41,7 @@ Each provider's limit is set beside today's usage, so you see which one runs out
 
 <h3>A question you answer with a letter</h3>
 
-<img align="right" src="assets/row-2.svg" alt="A question you answer with a letter: quoted from the worked example" width="470">
+<img align="right" src="assets/row-3.svg" alt="A question you answer with a letter: quoted from the worked example" width="470">
 
 Each decision comes with options, a recommendation, its cost and the source it was read from.
 
@@ -41,21 +49,13 @@ Each decision comes with options, a recommendation, its cost and the source it w
 
 <h3>Numbers marked measured or planned</h3>
 
-<img align="right" src="assets/row-3.svg" alt="Numbers marked measured or planned: quoted from the worked example" width="470">
+<img align="right" src="assets/row-4.svg" alt="Numbers marked measured or planned: quoted from the worked example" width="470">
 
 Runway and margin say which figures were measured and which are planning guesses.
 
 <br clear="all">
 
-<h3>A gap goes to the right person</h3>
-
-<img align="right" src="assets/row-4.svg" alt="A gap goes to the right person: quoted from the worked example" width="470">
-
-A risk that is not finance, such as a missing bot check, is handed on as one line.
-
-<br clear="all">
-
-**What it won't do:** bookkeeping or tax filing (use a qualified accountant), raising money (use the [Investor Relations Agent](https://github.com/bhaweshtibrewal/investor-relations-agent)) or the daily ledger and renewals (use the [Finance Manager Agent](https://github.com/bhaweshtibrewal/finance-manager-agent)).
+**What it won't do:** bookkeeping or tax filing (use a qualified accountant), raising money (use the [Investor Relations Agent](https://github.com/bhaweshtibrewal/investor-relations-agent)) or unpaid invoices, the ledger and renewals (use the [Finance Manager Agent](https://github.com/bhaweshtibrewal/finance-manager-agent)).
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
@@ -91,10 +91,20 @@ python3 ../skills/chief-financial-officer-agent/scripts/cash_out.py plan.csv
 
 </details>
 
-## What the script does not see
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
 
-`cash_out.py`: It does not see a bill you did not write down, tax on profit or currency moves. New customers and leaving are averages.
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
 
+```bash
+git clone https://github.com/bhaweshtibrewal/chief-financial-officer-agent
+cd chief-financial-officer-agent/examples
+python3 ../skills/chief-financial-officer-agent/scripts/cash_out.py plan.csv | sed -n "3,6p;9,12p;15,19p"
+python3 ../skills/chief-financial-officer-agent/scripts/cash_out.py plan.csv | tail -3
+```
+
+</details>
 
 ## Quick install
 
@@ -315,6 +325,15 @@ pip install skills-ref && agentskills validate skills/chief-financial-officer-ag
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
+
+<details>
+<summary><b>More</b></summary>
+
+## What the script does not see
+
+`cash_out.py`: It does not see a bill you did not write down, tax on profit or currency moves. New customers and leaving are averages.
 
 </details>
 
