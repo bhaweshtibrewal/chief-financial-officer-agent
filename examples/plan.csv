@@ -1,0 +1,9 @@
+kind,what,amount,every,from,to,customers,new,leave,fee,cost,paid_after
+cash,bank balance,"18,400.00",once,2026-12-31,,,,,,,
+out,my own pay,"2,200.00",month,2027-01-28,,,,,,,
+out,tools and hosting,310.00,month,2027-01-05,,,,,,,
+out,freelance designer,900.00,month,2027-01-15,,,,,,,
+out,income tax bill,"4,100.00",once,2027-01-31,,,,,,,
+out,insurance,"1,150.00",year,2027-03-15,,,,,,,
+in,client Company B,"1,500.00",month,2027-01-20,2027-04-20,,,,,,
+plan,Pro plan,29,month,,,38,6,6%,5% + 0.50,2.10,next-15

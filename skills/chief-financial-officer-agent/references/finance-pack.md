@@ -8,7 +8,7 @@
 2. Unit costs: cost per main job (measured, n). Cost per free account. Emails sent against the quota.
 3. Limits: usage against each limit with the date read. Flag anything over 80 percent used.
 4. Growth: accounts, active users, jobs run (counts only).
-5. Readiness to take payments: the six steps, each marked ready, open or stuck (name who it waits on).
+5. Readiness to take payments: the seven steps, each marked ready, open or stuck (name who it waits on).
 6. Unit economics and runway: cost per active account, margin per plan, contribution, net burn, months of runway.
 7. Scenarios: base, slow and fast (table below).
 8. Decisions for the owner: at most three, in the spend decision format.

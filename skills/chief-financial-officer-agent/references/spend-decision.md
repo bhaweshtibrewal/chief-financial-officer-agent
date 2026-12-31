@@ -29,5 +29,3 @@ Source: vendor pricing page, fetched today; retention setting read from the acco
 - Fetch prices today. A price from memory is not a source.
 - One decision per message.
 - Record the answer word for word with the date.
-
-The task brief for handing out work is in `task-brief.md`.

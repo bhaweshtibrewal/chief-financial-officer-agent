@@ -2,6 +2,14 @@
 
 All notable changes to Chief financial officer are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `scripts/cash_out.py` walks dated bills, tax, contracts and payouts day by day. It gives the day the money is gone next to the usual sum, what one bad event does, which single change buys the most days and how many new customers a month keep you above zero. Tests included, and CI runs them.
+- New: `references/cash-calendar.md` has the plan file, the bills people forget, fees and payout days of four payment providers with sources and what to write to a supplier or a client.
+- Changed: one founder is the default. Planning a team's work and the task brief are gone. The monthly pack stays as a reference.
+- Fixed: the finance pack said six steps before the first payment and `SKILL.md` said seven.
+- The worked example starts with one founder's cash. The check before open sign-up follows.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.

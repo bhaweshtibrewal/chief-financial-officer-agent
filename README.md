@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/chief-financial-officer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/chief-financial-officer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -19,9 +19,28 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Chief Financial Officer Agent** is a free, open-source AI agent skill. It keeps a small company's spend bounded with sourced limits, a pre-launch cost exposure check, one-at-a-time spend decisions and a monthly finance pack. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Chief Financial Officer Agent** is a free, open-source AI agent skill. It tells you on which day the money runs out, which event would bring that day closer and which single change moves it most. It also checks what a launch could cost and puts one spend decision at a time in front of you. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+<h3>The day the money is gone, not "about a year"</h3>
+
+Part of a captured run of `cash_out.py` on an invented plan with 18,400 in the bank:
+
+```text
+$ python3 cash_out.py plan.csv
+THE MONEY IS GONE ON Tuesday 2027-09-28, in 271 days.
+  The usual sum (cash divided by a normal month of today, 962) says 19.1 months. The calendar says 8.9.
+
+IF ONE THING GOES WRONG:
+  client Company B stops in 30 days   2027-07-28, 209 days
+
+WHAT ONE CHANGE BUYS, most days first. You know which of these you can do:
+  stop freelance designer             +304 days
+  Pro plan: price 20% higher          +61 days
+```
+
+The tax bill, the yearly insurance and the contract that ends in April are in the calendar. In the usual sum they are not.
 
 <h3>Every limit checked before launch</h3>
 
@@ -60,7 +79,9 @@ A risk that is not finance, such as a missing bot check, is handed on as one lin
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The skill turns your coding agent into the head of finance for a small company. It:
+The skill turns your coding agent into the head of finance for one founder or a small company. It:
+
+0. Walks dated bills, tax, contracts and payouts day by day and names the day the cash ends (`scripts/cash_out.py`).
 
 1. Runs a cost exposure check before a launch: every provider limit, the unit cost of your main job and how many
    users fit before something stops or bills.
@@ -69,12 +90,30 @@ The skill turns your coding agent into the head of finance for a small company. 
 4. Walks a seven-step readiness list (including tax at checkout and a refund and chargeback test) before the company takes its first payment.
 5. Adds unit economics and runway: cost per active account, margin per plan, contribution after payment fees and months of runway, with base, slow and fast scenarios.
 6. Keeps a list of plain questions for your accountant, including tax at checkout.
-7. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/chief-financial-officer-agent.md`, detects what it can and asks at most 5 questions with defaults (never a secret, never over your edits).
+7. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/chief-financial-officer-agent.md`, works first and offers to save your answers after (never a secret, never over your edits).
 
-The references folder holds the cost exposure template, the spend decision template, a task brief, the finance pack
+The references folder holds the cost exposure template, the cash calendar, the spend decision template, the finance pack
 with its scenario table and review check, a unit economics and runway guide and a worked example.
 
 </details>
+
+<details>
+<summary><b>Repeat the run on this page</b></summary>
+
+The run is captured from the files in this repo and shortened. To repeat it:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/chief-financial-officer-agent
+cd chief-financial-officer-agent/examples
+python3 ../skills/chief-financial-officer-agent/scripts/cash_out.py plan.csv
+```
+
+</details>
+
+## What the script does not see
+
+`cash_out.py`: It does not see a bill you did not write down, tax on profit or currency moves. New customers and leaving are averages.
+
 
 ## Quick install
 
@@ -105,33 +144,26 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-Install it and ask for a task. The first time, it looks for `.crew/profile.md` (facts every crew member shares) and
-`.crew/chief-financial-officer-agent.md` (this role's answers). If they are missing it detects what it can from your project, asks at most
-5 short questions with a default for each and shows what it will save before saving it. Say "skip" to use the
-defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a secret (only the
-name of an environment variable) and never overwrites a line you edited.
+The skill works first and sets up later. It asks for the balance, what goes out and what comes in. After the first result it can save
+your answers in `.crew/chief-financial-officer-agent.md`, next to `.crew/profile.md` (shared by every crew member), when you agree. Say "reconfigure"
+later to change them. No secrets are stored, only environment variable names.
 
 ## How it works
 
-1. The skill is one folder: `skills/chief-financial-officer-agent/SKILL.md` plus 6 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/chief-financial-officer-agent/SKILL.md` plus reference files that load only when a step needs them and one standard-library script.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+4. The skill is plain Markdown plus one small standard-library Python script: no binary, no background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Quote each price and limit from the vendor's pricing page or your account screen. Add the date you read it.
-- Label every figure as **measured** (from real bills or usage), **planning** (an assumption) or **worst case**
-  (the hard cap). State the sample size of anything measured.
-- Revenue figures are scenarios. Write their assumptions beside them.
-- One decision per message. Mark the recommended option with ★ (★ means "recommended") and give its risk in one
-  line. Use a plain "(recommended)" instead if your readers do not know the mark.
-- Spend nothing. Sign up for nothing. Contact no investor, bank or tax office.
-- Never print a secret, a card number or bank details.
-- Tax and legal questions go to a qualified accountant or lawyer as questions, never as answers from you.
-- Short, plain sentences. Ask only what you need.
+- Quote a price or a limit from the provider's own page or the account, with the date you read it.
+- Income that is not signed or not yet there is planning. Never present it as money.
+- Spend nothing, sign up for nothing and contact no bank, investor or tax office.
+- Tax and legal points are questions for an accountant or a lawyer, never answers from you.
+- Never print a secret, a card number or bank details. Short, plain sentences.
 
 </details>
 
@@ -199,7 +231,7 @@ mkdir -p ~/.agents/skills && cp -R chief-financial-officer-agent/skills/chief-fi
 
 ### What is Chief Financial Officer Agent?
 
-Chief Financial Officer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It keeps a small company's spend bounded with sourced limits, a pre-launch cost exposure check, one-at-a-time spend decisions and a monthly finance pack.
+Chief Financial Officer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It tells you on which day the money runs out, which event would bring that day closer and which single change moves it most. It also checks what a launch could cost and puts one spend decision at a time in front of you.
 
 ### Is Chief Financial Officer Agent a Claude skill?
 
@@ -278,6 +310,8 @@ Installer commands change between versions. If one fails, check it against your 
 ```text
 skills/chief-financial-officer-agent/SKILL.md          the workflow (Agent Skills format)
 AGENTS.md                         the same workflow for other agents
+skills/chief-financial-officer-agent/scripts/cash_out.py   the day by day walk
+tests/                            plain-assert tests (python3 tests/run_all.py)
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
 .claude-plugin/marketplace.json   single-plugin marketplace

@@ -5,7 +5,7 @@
 Chief Financial Officer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/chief-financial-officer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/chief-financial-officer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
 ## Use it with
@@ -23,7 +23,8 @@ Self-setup: on first use it reads .crew/profile.md and .crew/chief-financial-off
 - [cost-exposure-check.md](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/blob/main/skills/chief-financial-officer-agent/references/cost-exposure-check.md): reference the skill loads on demand
 - [finance-pack.md](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/blob/main/skills/chief-financial-officer-agent/references/finance-pack.md): reference the skill loads on demand
 - [spend-decision.md](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/blob/main/skills/chief-financial-officer-agent/references/spend-decision.md): reference the skill loads on demand
-- [task-brief.md](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/blob/main/skills/chief-financial-officer-agent/references/task-brief.md): reference the skill loads on demand
+- [cash-calendar.md](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/blob/main/skills/chief-financial-officer-agent/references/cash-calendar.md): the plan file, forgotten bills, fees and payout days
+- [cash_out.py](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/blob/main/skills/chief-financial-officer-agent/scripts/cash_out.py): standard-library script that walks the cash day by day
 - [unit-economics-and-runway.md](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/blob/main/skills/chief-financial-officer-agent/references/unit-economics-and-runway.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/blob/main/skills/chief-financial-officer-agent/references/worked-example.md): reference the skill loads on demand
 
