@@ -1,6 +1,6 @@
 # Chief Financial Officer Agent
 
-> Chief Financial Officer Agent: AI CFO agent for startups, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It runs cost exposure checks before a launch, frames spend decisions the owner answers in one word, builds a monthly finance pack with unit economics, gross margin, runway and base, slow. Free under Apache-2.0.
+> Chief Financial Officer Agent: AI CFO agent for startups, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Know the day your money runs out and which one change moves it most. Walks dated bills, tax, contracts and payouts day by day with a script, shows what one bad event does and what one change buys and puts a spend decision to the owner as one letter. Free under Apache-2.0.
 
 Chief Financial Officer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/chief-financial-officer-agent. Apache-2.0. See NOTICE.
