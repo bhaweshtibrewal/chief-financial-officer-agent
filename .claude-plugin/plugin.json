@@ -1,7 +1,7 @@
 {
   "name": "chief-financial-officer-agent",
   "description": "Use when you need to know on which day the money runs out, how many months of runway you have, which cost to cut or if you can afford something. Also when you plan a launch or weigh a paid plan: what open sign-up could cost, whether you need to move to a paid plan, margin per plan, the finance pack for last month, what must be true before you start charging and questions to take to an accountant. Walks dated bills, tax, contracts and payouts day by day with a script, shows what one bad event does and what one change buys and puts a spend decision to the owner as one letter. Not for bookkeeping or tax filing (use a qualified accountant), raising money (use investor-relations-agent) or unpaid invoices, the ledger and renewals (use finance-manager-agent).",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
@@ -24,10 +24,6 @@
     "ai agent",
     "ai agents",
     "agent skills",
-    "claude code",
-    "claude code skill",
-    "claude code plugin",
-    "claude skills",
     "agents md",
     "open source"
   ]

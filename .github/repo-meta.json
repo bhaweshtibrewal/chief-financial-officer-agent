@@ -1,5 +1,5 @@
 {
-  "description": "Chief Financial Officer Agent: AI CFO agent for startups, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It runs cost exposure checks before a launch, frames spend decisions the owner answers in one word, builds a monthly finance pack with unit economics, gross margin. Apache-2.0.",
+  "description": "Chief Financial Officer Agent: AI CFO agent for startups, a free, open-source AI agent skill for any AI assistant or agent. It runs cost exposure checks before a launch, frames spend decisions the owner answers in one word, builds a monthly finance pack with unit economics, gross margin. Apache-2.0.",
   "homepage": "https://bhaweshtibrewal.com/ai-agents/chief-financial-officer-agent/",
   "topics": [
     "cfo",
@@ -12,16 +12,13 @@
     "finops",
     "monthly-close",
     "agent-skills",
-    "claude-skills",
-    "claude-code-skill",
     "open-source",
-    "codex-skills",
-    "chatgpt-skills",
-    "gemini-skills",
-    "cursor-skills",
-    "copilot-skills",
     "ai-agent-skills",
-    "xtarvrse"
+    "xtarvrse",
+    "ai-assistant",
+    "agent-skill",
+    "skill-md",
+    "ai-coding-agent"
   ],
   "social_preview": "assets/social-preview.png"
 }
